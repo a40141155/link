@@ -7,7 +7,7 @@
     <style>
       body {
         font-family: sans-serif;
-        max-width: 900px;
+        max-width: 1200px;
         margin: auto;
         background: #f9fafb;
         padding: 2rem;
@@ -20,11 +20,13 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
-        margin-bottom: 1rem;
+        justify-content: center;
+        margin-bottom: 1.5rem;
       }
       input, button {
         padding: 0.5rem;
         font-size: 1rem;
+        border-radius: 6px;
       }
       input[type="color"] {
         width: 3rem;
@@ -35,15 +37,16 @@
       .card {
         padding: 1rem;
         border-radius: 8px;
-        margin-bottom: 1rem;
+        margin: 0.5rem;
         box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         transition: all 0.2s;
         display: block;
         text-decoration: none;
         color: black;
+        width: 300px;
       }
       .card:hover {
-        transform: scale(1.01);
+        transform: scale(1.02);
         cursor: pointer;
       }
       .card .delete {
@@ -54,6 +57,11 @@
         border: none;
         cursor: pointer;
       }
+      .card-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
     </style>
   </head>
   <body>
@@ -62,10 +70,10 @@
       <input type="text" id="title" placeholder="輸入標題" />
       <input type="url" id="url" placeholder="輸入網址 https://..." />
       <input type="color" id="color" value="#f3f4f6" />
-      <button onclick="addLink()">新增連結</button>
-      <button onclick="clearAll()">清空全部</button>
+      <button onclick="addLink()" style="background:#2563eb;color:white;">新增連結</button>
+      <button onclick="clearAll()" style="background:#dc2626;color:white;">清空全部</button>
     </div>
-    <div id="cards"></div>
+    <div id="cards" class="card-list"></div>
 
     <script>
       const titleInput = document.getElementById('title');
